@@ -80,3 +80,31 @@ biztalk_antigravity/
 ### 3-5. 소통 및 검증
 - 모든 응답과 주석·문서는 한국어로 명확하고 간결하게 작성합니다.
 - 코드 변경 후에는 가능한 범위에서 서버 기동(`uvicorn main:app`), 엔드포인트 호출, 브라우저 동작 등 검증 가능한 기준으로 확인한 결과만 보고합니다.
+## 4. 실행 및 테스트 (Running & Testing)
+
+### 4.1. 환경 설정
+```bash
+# uv를 사용한 가상환경 생성 및 의존성 설치
+uv venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r backend/requirements.txt
+```
+
+### 4.2. 백엔드 실행
+```bash
+cd backend
+uvicorn main:app --reload --port 8000
+```
+
+### 4.3. 프론트엔드 확인
+- `frontend/index.html`은 `http://localhost:8000` 으로 확인합니다. 
+---## 5. 보안 및 금지 사항 (Security & Restrictions)
+
+- **API 키 보호**: `.env` 파일에 저장된 `UPSTAGE_API_KEY` 등이 코드에 노출되거나 커밋되지 않도록 주의합니다.
+- **Git 조작**: `~/.gemini/AGENTS.md`에 명시된 Git 관련 금지 작업(강제 푸시, 히스토리 파괴 등)을 절대 수행하지 않습니다.
+- **응답 언어**: 모든 설명과 주석은 **한국어**로 작성합니다.
+---
+### 6. @PRD_업무말투변환기.md 문서와 AGENTS.md 문서 항상 최신화 하기
+* 모든 변경사항이 발생하면 (예를 들어 기능이나 요구사항이 변경 되거나, 화면명세가 변경되거나, Source Code가 변경 되거나 라이브러리 버전이 변경되면) 관련된 markdown 문서들도 반드시 업데이트 합니다. 
+* 구현이 완료된 사항들은 `@PRD_업무말투변환기.md\2. 완료 체크리스트`에 모두 체크표시를 해서 완료 되었음을 반드시 표시하세요.
+* `@PRD_업무말투변환기.md\8. 단계별 구현 순서` 에서도 단계별로 구현이 완료되면 체크표시를 해서 완료 되었음을 반드시 표시하세요.
