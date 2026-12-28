@@ -84,8 +84,8 @@ biztalk_antigravity/
 
 ### 4.1. 환경 설정
 ```bash
-# uv를 사용한 가상환경 생성 및 의존성 설치
-uv venv .venv
+# 가상환경 생성 및 의존성 설치 (uv 또는 python -m venv 사용)
+python -m venv .venv       # 또는: uv venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r backend/requirements.txt
 ```
